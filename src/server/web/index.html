@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Summer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Prism.js para syntax highlight -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: {
+              base: '#0B0F19',
+              panel: '#0F172A',
+              elev: '#131A2A',
+              hover: '#1A2236',
+              code: '#080C16',
+            },
+            border: {
+              soft: '#1E293B',
+              hard: '#273349',
+            },
+            brand: {
+              500: '#6C63FF',
+              600: '#5A52E0',
+              400: '#8B83FF',
+            },
+            cyan: { accent: '#22D3EE' },
+            ok: '#10B981',
+            warn: '#F59E0B',
+            err: '#EF4444',
+            mute: '#94A3B8',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+          boxShadow: {
+            glow: '0 0 0 1px rgba(108, 99, 255, 0.3), 0 8px 30px rgba(108, 99, 255, 0.15)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="/assets/style.css" />
+</head>
+
+<body class="bg-bg-base text-white font-sans h-screen overflow-hidden">
+  <div class="flex h-full">
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="w-[260px] bg-bg-panel border-r border-border-soft flex flex-col shrink-0">
+
+      <!-- Logo -->
+      <div class="px-5 pt-6 pb-5 flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-brand-500 to-cyan-accent flex items-center justify-center font-bold text-white text-[15px] shadow-glow">S</div>
+        <span class="text-[17px] font-semibold tracking-tight">Summer</span>
+      </div>
+
+      <!-- + Nova conversa -->
+      <div class="px-4 pb-4">
+        <button id="new-conversation"
+                class="w-full h-10 rounded-lg bg-brand-500 hover:bg-brand-600 transition flex items-center justify-center gap-2 text-sm font-medium text-white">
+          <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4"><path d="M10 4a1 1 0 011 1v4h4a1 1 0 110 2h-4v4a1 1 0 11-2 0v-4H5a1 1 0 110-2h4V5a1 1 0 011-1z"/></svg>
+          Nova conversa
+        </button>
+      </div>
+
+      <!-- Nav -->
+      <nav class="px-3 flex flex-col gap-0.5 text-sm">
+        <a href="#" data-nav="chat" class="nav-item nav-active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.6 9.6 0 01-4.5-1.077L3 20l1.077-4.5A8.96 8.96 0 013 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+          Chat
+        </a>
+        <a href="#" data-nav="projetos" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg>
+          Projetos
+        </a>
+        <a href="#" data-nav="arquivos" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          Arquivos
+        </a>
+        <a href="#" data-nav="execucoes" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Execuções
+        </a>
+        <a href="#" data-nav="historico" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Histórico
+        </a>
+        <a href="#" data-nav="fontes" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          Fontes
+        </a>
+        <a href="#" data-nav="config" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          Configurações
+        </a>
+      </nav>
+
+      <div class="mt-8 px-5">
+        <div class="text-[11px] font-semibold text-mute uppercase tracking-wider mb-3">Projetos recentes</div>
+        <div class="flex flex-col gap-2 text-sm">
+          <a href="#" class="text-white/85 hover:text-white flex items-center gap-2.5 py-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-500"></span> api-saas
+          </a>
+          <a href="#" class="text-white/85 hover:text-white flex items-center gap-2.5 py-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-cyan-accent"></span> app-finanças
+          </a>
+          <a href="#" class="text-white/85 hover:text-white flex items-center gap-2.5 py-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-ok"></span> dashboard-ia
+          </a>
+        </div>
+        <a href="#" class="block mt-4 text-xs text-mute hover:text-white">Ver todos</a>
+      </div>
+
+      <div class="mt-auto p-4 border-t border-border-soft">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-brand-500 to-cyan-accent flex items-center justify-center text-sm font-semibold">L</div>
+          <div class="flex-1 min-w-0">
+            <div class="text-sm font-medium truncate">Lucas Dev</div>
+            <div class="text-[10px] text-mute uppercase tracking-wider">Pro</div>
+          </div>
+          <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4 text-mute"><path d="M9 6l6 4-6 4V6z"/></svg>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ============ MAIN ============ -->
+    <main class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top header -->
+      <header class="h-12 bg-bg-panel/40 border-b border-border-soft flex items-center px-5 gap-4 shrink-0">
+        <div id="online-badge" class="flex items-center gap-2 px-3 py-1 rounded-full bg-ok/10 border border-ok/30 text-xs text-ok font-semibold">
+          <span class="w-1.5 h-1.5 rounded-full bg-ok pulse"></span>
+          ONLINE
+        </div>
+        <div class="ml-auto flex items-center gap-2">
+          <button class="h-8 px-3 rounded-md text-[13px] bg-bg-elev hover:bg-bg-hover border border-border-soft flex items-center gap-2 text-white/85">
+            <svg viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5"><path d="M9 6l6 4-6 4V6z"/></svg>
+            Novo projeto
+          </button>
+          <button class="h-8 w-8 rounded-md bg-bg-elev hover:bg-bg-hover border border-border-soft flex items-center justify-center text-white/70" title="Buscar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </button>
+          <button id="change-workdir" class="h-8 w-8 rounded-md bg-bg-elev hover:bg-bg-hover border border-border-soft flex items-center justify-center text-white/70" title="Configurações">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- 2 column body -->
+      <div class="flex-1 flex min-h-0">
+
+        <!-- ===== CHAT column ===== -->
+        <section class="flex-1 flex flex-col min-w-0 border-r border-border-soft">
+
+          <div id="messages" class="flex-1 overflow-y-auto px-8 py-6 space-y-6">
+
+            <!-- Date separator -->
+            <div data-demo class="flex items-center gap-3 text-[11px] text-mute">
+              <div class="flex-1 h-px bg-border-soft"></div>
+              <span class="uppercase tracking-wider">Hoje · 10:42</span>
+              <div class="flex-1 h-px bg-border-soft"></div>
+            </div>
+
+            <!-- DEMO: User message -->
+            <div data-demo class="flex gap-3 justify-end">
+              <div class="max-w-[78%]">
+                <div class="text-xs text-mute mb-1.5 text-right">Você · 10:42</div>
+                <div class="bubble-user">Crie uma API em Node.js com autenticação JWT e rota de usuários</div>
+              </div>
+            </div>
+
+            <!-- DEMO: Summer reply with plan + files -->
+            <div data-demo class="flex gap-3">
+              <div class="avatar-summer">S</div>
+              <div class="flex-1 min-w-0 max-w-[80%]">
+                <div class="text-xs text-mute mb-1.5">Summer · 10:42</div>
+                <div class="bubble-summer">
+                  <p>Entendido! Vou criar uma API completa com autenticação JWT e CRUD de usuários.</p>
+
+                  <!-- Plano de execução -->
+                  <div class="exec-plan mt-3">
+                    <div class="exec-plan-header">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5 text-brand-500"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                      Plano de execução
+                    </div>
+                    <div class="exec-list">
+                      <div class="exec-item">
+                        <span class="exec-icon exec-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" class="w-3 h-3"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        <span class="exec-task">Criar estrutura do projeto</span>
+                        <span class="exec-status status-done">Concluído</span>
+                      </div>
+                      <div class="exec-item">
+                        <span class="exec-icon exec-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" class="w-3 h-3"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        <span class="exec-task">Instalar dependências</span>
+                        <span class="exec-status status-done">Concluído</span>
+                      </div>
+                      <div class="exec-item">
+                        <span class="exec-icon exec-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" class="w-3 h-3"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        <span class="exec-task">Configurar banco de dados</span>
+                        <span class="exec-status status-done">Concluído</span>
+                      </div>
+                      <div class="exec-item">
+                        <span class="exec-icon exec-running"></span>
+                        <span class="exec-task">Implementar autenticação JWT</span>
+                        <span class="exec-status status-running">Executando</span>
+                      </div>
+                      <div class="exec-item">
+                        <span class="exec-icon exec-pending"></span>
+                        <span class="exec-task">Criar rotas de usuários</span>
+                        <span class="exec-status status-pending">Aguardando</span>
+                      </div>
+                      <div class="exec-item">
+                        <span class="exec-icon exec-pending"></span>
+                        <span class="exec-task">Testar API</span>
+                        <span class="exec-status status-pending">Aguardando</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Arquivos criados -->
+                  <div class="files-card mt-3">
+                    <div class="files-header">Arquivos criados</div>
+                    <div class="files-chips">
+                      <span class="file-chip"><span class="chip-icon">JS</span> server.js</span>
+                      <span class="file-chip"><span class="chip-icon">JS</span> auth.js</span>
+                      <span class="file-chip"><span class="chip-icon">JS</span> users.js</span>
+                      <span class="file-chip"><span class="chip-icon">JS</span> db.js</span>
+                      <span class="file-chip"><span class="chip-icon chip-icon-env">.E</span> .env.example</span>
+                      <span class="file-chip file-chip-more">+ 2 arquivos</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Input -->
+          <div class="px-8 pb-6 pt-3 shrink-0">
+            <div class="bg-bg-elev border border-border-soft rounded-2xl p-2 flex items-end gap-2 focus-within:border-brand-500/50 focus-within:shadow-glow transition">
+              <textarea
+                id="input"
+                rows="1"
+                placeholder="Peça algo à Summer..."
+                class="flex-1 bg-transparent text-[14px] px-3 py-2.5 outline-none resize-none placeholder:text-mute max-h-40"
+              ></textarea>
+              <button id="send"
+                      class="w-9 h-9 rounded-full bg-brand-500 hover:bg-brand-600 flex items-center justify-center transition disabled:opacity-50 disabled:cursor-not-allowed shrink-0">
+                <svg viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4 text-white"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"/></svg>
+              </button>
+            </div>
+            <div class="mt-2 text-[11px] text-mute flex justify-between">
+              <span>Enter para enviar &middot; Shift+Enter para nova linha</span>
+              <span id="status-text">Pronta</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== CODE / TERMINAL column ===== -->
+        <section class="w-[480px] flex flex-col min-w-0 bg-bg-panel/30">
+
+          <!-- File tabs -->
+          <div class="h-10 border-b border-border-soft flex items-end px-2 gap-1 shrink-0 overflow-x-auto">
+            <div class="code-tab active"><span class="tab-icon-js">JS</span>server.js</div>
+            <div class="code-tab"><span class="tab-icon-js">JS</span>auth.js</div>
+            <div class="code-tab"><span class="tab-icon-js">JS</span>users.js</div>
+            <div class="code-tab"><span class="tab-icon-js">JS</span>db.js</div>
+          </div>
+
+          <!-- Code view -->
+          <div class="flex-1 overflow-auto bg-bg-code code-view">
+<pre class="line-numbers-wrap"><code class="language-javascript">const express = require('express');
+const cors = require('cors');
+const { connectDB } = require('./db');
+const authRoutes = require('./routes/auth');
+const userRoutes = require('./routes/users');
+
+const app = express();
+app.use(cors());
+app.use(express.json());
+
+connectDB();
+
+app.use('/api/auth', authRoutes);
+app.use('/api/users', userRoutes);
+
+app.get('/', (req, res) => {
+  res.json({ message: 'API Summer rodando com sucesso!' });
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`Servidor rodando na porta ${PORT}`);
+});
+</code></pre>
+          </div>
+
+          <!-- Bottom tabs + terminal -->
+          <div class="border-t border-border-soft shrink-0">
+            <div class="h-9 flex items-center px-4 gap-5 text-[11px] uppercase tracking-wider border-b border-border-soft">
+              <button class="bottom-tab active">Terminal</button>
+              <button class="bottom-tab">Logs</button>
+              <button class="bottom-tab">Execuções</button>
+              <button class="ml-auto text-mute hover:text-white" title="Expandir">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-5h-4m4 0v4m0-4l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5v-4m0 4h-4m4 0l-5-5"/></svg>
+              </button>
+            </div>
+
+            <div id="terminal" class="font-mono text-[12px] leading-[1.7] px-4 py-3 h-[180px] overflow-y-auto">
+              <div class="term-line term-done">
+                <span class="term-icon-ok">✓</span>
+                <span class="term-text">Criando estrutura do projeto...</span>
+                <span class="term-status">Concluído (1.2s)</span>
+              </div>
+              <div class="term-line term-done">
+                <span class="term-icon-ok">✓</span>
+                <span class="term-text">Instalando dependências...</span>
+                <span class="term-status">Concluído (3.4s)</span>
+              </div>
+              <div class="term-line term-done">
+                <span class="term-icon-ok">✓</span>
+                <span class="term-text">Configurando banco de dados...</span>
+                <span class="term-status">Concluído (2.1s)</span>
+              </div>
+              <div class="term-line term-running">
+                <span class="term-icon-running">✓</span>
+                <span class="term-text">Implementando autenticação JWT...</span>
+                <span class="term-status status-running-text">Executando (1.8s)</span>
+              </div>
+              <div class="term-line term-info">
+                <span class="term-arrow">&gt;</span>
+                <span class="term-text">Criando arquivo: auth.js</span>
+              </div>
+              <div class="term-line term-info">
+                <span class="term-arrow">&gt;</span>
+                <span class="term-text">Criando arquivo: middleware/auth.js</span>
+              </div>
+              <div class="term-line term-info">
+                <span class="term-arrow">&gt;</span>
+                <span class="term-text">Gerando chaves JWT<span class="cursor-blink">_</span></span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Prism.js -->
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-core.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-javascript.min.js"></script>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>
